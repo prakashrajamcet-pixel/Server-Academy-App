@@ -350,9 +350,39 @@ var L = [
 ["STO","Plan the storage","Decide how much storage the server needs, how fast it must be and whether it must be replicated to another site. Reserve it on the SAN so it is ready when the server arrives.",""],
 ["SEC","Approve network zone placement","Use the Purdue model as the map: decide whether the server belongs in enterprise IT, the industrial DMZ, or an OT plant level (0–3), and what it is allowed to reach. IEC 62443 formalises this as a security zone with controlled conduits — nothing is cabled until zone placement is approved.","Like assigning a new machine to a specific production area with clear doors and rules about who may enter — the Purdue levels are the map; IEC 62443 is the formal security rulebook."]
 ], q:[
-{q:"During receiving, the shipping carton is intact, but opening the chassis reveals a bent rear PCIe bracket and a missing SFP+ transceiver listed on the PO. What is the proper L1/L2 action?",o:["Rack the server, borrow a transceiver from spares, and open a ticket next week","Photograph the chassis and packing slip immediately, note the discrepancy on the carrier/receiving record, and hold racking until RMA/vendor replacement is logged","Sign the delivery manifest as clean so warranty starts immediately, then order a new transceiver","Proceed with BIOS updates first to see if the PCIe slot still detects cards"],a:1,w:"Documenting physical damage and PO shortages before signing or racking preserves RMA eligibility and prevents hidden hardware faults entering production."},
-{q:"An OT historian server needs to exchange data between Level 2 plant controllers and Level 4 corporate reporting. Under the Purdue model and IEC 62443, where should it be placed before any patch cables are run?",o:["Directly on the Level 4 corporate LAN with a firewall pinhole straight to Level 1 PLCs","Inside the Industrial DMZ (Level 3.5) as a dedicated security zone with controlled conduits to both sides","Directly on the Level 1 control network with dual NICs bridged to corporate Wi-Fi","In the out-of-band iDRAC/iLO management VLAN so engineers can reach both networks"],a:1,w:"IEC 62443 and the Purdue model prohibit direct IT-to-OT bridging; an Industrial DMZ mediates traffic through controlled conduits."},
-{q:"Before installing a new 2U high-wattage server into an existing plant cabinet, the Site Engineer checks power capacity. What is the key engineering check?",o:["Verify that total load on both A and B PDU feeds stays under ~80% of circuit breaker rating and that UPS runtime still meets site SLA","Confirm the PDU has at least two open NEMA/IEC outlets regardless of upstream breaker load","Check only Feed A load, since Feed B carries zero current during normal operation","Confirm the server PSUs are auto-ranging 100–240V without checking UPS battery autonomy"],a:0,w:"Keeping each redundant feed below ~80% prevents a breaker trip when one feed fails and shifts 100% of the server load onto the surviving PDU."}
+  {
+    "q": "You open a newly delivered server box and notice a dent on the front bezel and one missing power cord listed on the PO. What should you do first?",
+    "o": [
+      "Rack the server anyway and ask someone else later",
+      "Throw away the box so the rack area stays tidy",
+      "Take photos, note the issue on the delivery/receiving record, and report it before signing or racking",
+      "Sign as complete first so the delivery driver can leave faster"
+    ],
+    "a": 2,
+    "w": "Taking photos and reporting damage or missing PO items right away protects the team's claim and stops faulty gear from going into a rack."
+  },
+  {
+    "q": "You need to log a new Dell server in the asset register / CMDB before installation. Which detail uniquely identifies the hardware?",
+    "o": [
+      "The room's wall paint code",
+      "The color of the shipping tape on the outer carton",
+      "The technician's personal badge number",
+      "The Service Tag on the pull-out tag or chassis label"
+    ],
+    "a": 3,
+    "w": "Each server has a unique Service Tag (or serial number on HPE) used to track assets, support, and location in the CMDB."
+  },
+  {
+    "q": "Before cabling a plant server, your team checks where it belongs across IT, DMZ, and OT plant zones. Why does this check happen early?",
+    "o": [
+      "To skip checking IP addresses or power later",
+      "To make sure the server is placed in the approved zone with allowed connections before wiring begins",
+      "Because network cables only fit into certain wall colors",
+      "Because OT servers cannot have a hostname"
+    ],
+    "a": 1,
+    "w": "Checking zone placement early ensures the server goes into the right security zone and only connects where approved."
+  }
 ]},
 
 {n:"Rack, power & cabling", d:"Physically installing the server so one failure never takes it down.",
@@ -367,9 +397,39 @@ var L = [
 ["INF","Check airflow","Dell servers pull cool air in at the front and blow hot air out the back. Blanking panels in empty rack slots stop hot air looping back.","Like making sure the air-con vents are not blocked so the whole room stays cool."],
 ["FAC","Check PDU and UPS load","The site engineer confirms the new server keeps each feed under about 80% of its rating, and that the UPS can still run the cabinet for the required time in an outage.",""]
 ], q:[
-{q:"A server has PSU1 plugged into PDU-A and PSU2 plugged into PDU-B, yet both PDUs are fed from the same upstream UPS distribution panel. Why does this fail a redundancy audit?",o:["Dual PSUs require different voltage phases (120V and 240V) to load-balance","Both PDUs share a single upstream point of failure, so UPS maintenance or a panel trip drops both PSUs simultaneously","iDRAC will report a PSU mismatch fault unless both PDUs are metered","Active/passive PSU mode disables PSU2 unless it detects a separate subnet"],a:1,w:"True A/B power redundancy requires independent upstream power paths (separate UPS/breakers) all the way to the server PSUs."},
-{q:"The Network Engineer configures an LACP port-channel with MTU 9000 on two ToR switches for iSCSI traffic, while the server NICs are left at default MTU 1500 and static mode. What happens?",o:["Traffic flows normally at 1500 bytes and LACP auto-negotiates after 30 seconds","LACP fails to form an active bundle and jumbo storage frames are silently dropped or fragmented, causing storage timeouts","The switch automatically lowers its MTU to 1500 to match the host NIC","Only management traffic works while iSCSI falls back to Fibre Channel"],a:1,w:"LACP mode (active/passive) and MTU must match on both switch ports and host NICs, or link aggregation and jumbo-frame storage I/O will fail."},
-{q:"Why are blanking panels installed in empty rack U-spaces and power cables routed on the opposite side from fibre/copper data cables?",o:["Blanking panels prevent hot exhaust air from recirculating to the cold intake, and cable separation prevents EMI/crush damage and simplifies 3 a.m. tracing","Blanking panels act as chassis grounding straps required by IEEE 802.3","Copper Ethernet cables induce voltage spikes onto 240V AC power cords if bundled together","Vendor warranties are voided if empty rack slots are left open"],a:0,w:"Hot-aisle recirculation raises inlet temperatures rapidly, and physical separation/labelling prevents accidental pulls and bend-radius damage."}
+  {
+    "q": "You are helping mount a heavy 2U server into a cabinet on sliding rails. What is the safest way to rack it?",
+    "o": [
+      "Use a two-person lift with proper rails and safe lifting habits",
+      "Push it in by pulling on the power cords",
+      "Rest it on top of another server without rails",
+      "Lift it alone with one hand while holding the door open"
+    ],
+    "a": 0,
+    "w": "Heavy rack servers should be lifted by two people onto proper rails so nobody gets hurt and the hardware isn't dropped."
+  },
+  {
+    "q": "A server has two power supplies (PSU 1 and PSU 2). How should you plug them in for power redundancy?",
+    "o": [
+      "Plug one cord into the wall and cut the plug off the second",
+      "Plug both power cords into the exact same single outlet",
+      "Leave the second power cord coiled on the floor unplugged",
+      "Plug each power supply into a separate power strip (PDU) / feed"
+    ],
+    "a": 3,
+    "w": "Connecting PSU 1 and PSU 2 to separate feeds/PDUs helps keep the server running if one power path has an issue."
+  },
+  {
+    "q": "You finish plugging in power, network, and storage cables at the back of a rack. Why is labeling both ends of every cable so important?",
+    "o": [
+      "It helps engineers trace cables quickly and avoid mistakes during routine work or an outage",
+      "Labels replace the need to check switch ports",
+      "Labels are only needed for cables longer than 10 meters",
+      "Labels make Ethernet cables run faster"
+    ],
+    "a": 0,
+    "w": "Clear labels at both ends save time and prevent accidental unplugging when troubleshooting or maintaining a rack."
+  }
 ]},
 
 {n:"First power-on & iDRAC", d:"iDRAC (HP: iLO) is a small computer inside the server that lets you manage it remotely, even when it is switched off. Securing it is critical.",
@@ -383,9 +443,39 @@ var L = [
 ["CMP","Set alerts and time","Configure alerts (SNMP, syslog, email) so faults reach the team, and NTP so the clock is right. Logs with wrong times are useless in an investigation.",""],
 ["NET","Verify isolation","Confirm iDRAC can be reached only from the management network or a jump host and has no route to the internet.",""]
 ], q:[
-{q:"On first power-on of a new Dell PowerEdge server, you need to configure iDRAC over the dedicated port. Which sequence follows enterprise OT hardening standards?",o:["Log in with root/calvin, enable Telnet and IPMI-over-LAN for scripting, and assign a public IP","Use the unique password on the pull-out tag, set a static management IP, replace the default password with named AD/LDAP or RBAC accounts, install a trusted CA certificate, and disable Telnet/IPMI-over-LAN","Leave DHCP enabled on the shared LOM port so any technician can discover it via broadcast","Disable HTTPS and use HTTP on port 80 so legacy plant browsers never show certificate warnings"],a:1,w:"Modern Dell servers ship with a unique tag password; hardening requires named accounts, trusted TLS certificates, isolated management routing, and disabling legacy protocols."},
-{q:"During POST on a newly racked server, the front LCD turns amber and the System Event Log (SEL) reports a memory training warning on DIMM B2. What should you do?",o:["Clear the SEL and proceed directly to OS installation since the server reached the boot menu","Reseat DIMM B2 (checking for debris/slot alignment), re-run hardware diagnostics, and replace the DIMM if the error recurs before handing over","Disable memory error reporting in BIOS so monitoring does not generate false tickets","Move the DIMM to slot A1 and leave B2 empty without checking channel balance"],a:1,w:"Memory errors during POST indicate seating or hardware faults that can cause silent corruption or kernel panics under production load."},
-{q:"Why must NTP be configured accurately on both iDRAC/iLO and the host OS before go-live?",o:["CPU turbo boost relies on NTP stratum 1 clocks to regulate voltage","Correlating hardware SEL faults, firewall logs, and Kerberos/AD authentication fails if system clocks drift apart","SAN switches reject WWPN logins when host clocks differ by more than 5 seconds","LACP port-channels drop packets if switch and server clocks are out of sync"],a:1,w:"Accurate synchronized timestamps are essential for Kerberos/certificate validation and cross-system incident forensics."}
+  {
+    "q": "You power on a server for the first time and see a warning message during POST and in the System Event Log. What should you do?",
+    "o": [
+      "Unplug the server immediately without reading the message",
+      "Check and note the error right away rather than ignoring it and moving on",
+      "Tape over the front status light so it looks normal",
+      "Ignore it because every new server shows warnings at first boot"
+    ],
+    "a": 1,
+    "w": "POST and System Event Log messages highlight hardware or startup issues early while the server is still on the bench or test rack."
+  },
+  {
+    "q": "You are setting up remote management access (iDRAC or iLO) on a new server. Which step is part of securing it?",
+    "o": [
+      "Leave default login credentials unchanged forever",
+      "Share one generic password on a sticky note on the rack",
+      "Connect the management port to an unapproved open network",
+      "Change default passwords and use named accounts or approved access controls"
+    ],
+    "a": 3,
+    "w": "Replacing default passwords and using proper accounts keeps remote hardware access traceable and secure."
+  },
+  {
+    "q": "Why do engineers set up accurate time (NTP) and alerts on a server's management controller?",
+    "o": [
+      "So fault alerts reach the team and event timestamps match across systems during troubleshooting",
+      "Because the server cannot turn on without NTP",
+      "So the front LED blinks in sync with office clocks",
+      "To erase old logs every five minutes"
+    ],
+    "a": 0,
+    "w": "Accurate time keeps logs aligned across devices, and alerts make sure issues are noticed quickly."
+  }
 ]},
 
 {n:"Firmware & BIOS baseline", d:"Firmware is software built into hardware. Everything must be at the versions your organisation has tested and approved.",
@@ -396,9 +486,39 @@ var L = [
 ["CMP","Set the BIOS","BIOS settings control hardware at boot: UEFI mode, Secure Boot, virtualization on for hypervisors, TPM 2.0 (a hardware security chip), boot order and a BIOS password.",""],
 ["CMP","Export a golden template","Export the configuration as a Server Configuration Profile (Dell) or equivalent on HP. The next server takes minutes, and you can spot settings that drift over time.",""]
 ], q:[
-{q:"A newly delivered server ships from the factory with newer BIOS and NIC firmware than your plant’s approved baseline. What is the correct action?",o:["Keep the newer factory firmware because newer versions always fix more bugs","Align the server (including BIOS, iDRAC/iLO, RAID controller, NICs, and HBA) to the organization’s tested and approved baseline unless a critical security advisory dictates updating the baseline","Update only the OS and leave all hardware firmware untouched for the life of the server","Flash beta firmware from the vendor’s public forum to get the latest telemetry features"],a:1,w:"Industrial applications and drivers are validated against a specific firmware baseline; unapproved versions risk driver mismatches or regressions."},
-{q:"Which combination of BIOS/UEFI settings is standard for modern enterprise virtualization and OS security?",o:["Legacy BIOS boot mode, Secure Boot disabled, TPM 2.0 off, and no BIOS setup password","UEFI boot mode, Secure Boot enabled, hardware virtualization (VT-x/AMD-V) enabled, TPM 2.0 active, and a strong BIOS admin password set","UEFI boot mode with USB and PXE permanently set ahead of the internal RAID volume","TPM 2.0 disabled so the OS can be moved freely between different server motherboards"],a:1,w:"UEFI + Secure Boot + TPM 2.0 establishes a hardware root of trust against bootkits, while virtualization extensions are required for hypervisors."},
-{q:"After configuring BIOS, iDRAC, and RAID settings on the first server of a 6-node plant rollout, you export a Server Configuration Profile (SCP). How does this help operations?",o:["It backs up the SQL/historian database tables onto the iDRAC SD card","It allows identical, rapid provisioning of the remaining 5 servers and serves as a reference baseline to detect configuration drift","It converts a Type-1 hypervisor into a bare-metal Windows installation","It bypasses the need for SAN zoning on the remaining servers"],a:1,w:"Declarative profiles (like Dell SCP) eliminate manual click-errors across fleets and make unauthorized setting changes easy to audit."}
+  {
+    "q": "A new server arrives with firmware versions that differ from your organization's approved baseline. What is the right approach?",
+    "o": [
+      "Skip checking firmware versions completely",
+      "Pull power while an update is still running to save time",
+      "Follow your team's approved baseline and vendor update steps rather than guessing",
+      "Randomly mix untested firmware files from any website"
+    ],
+    "a": 2,
+    "w": "Using the approved baseline ensures hardware and software stay compatible and supported."
+  },
+  {
+    "q": "When checking BIOS/UEFI settings during a standard server build, what are you verifying?",
+    "o": [
+      "That all fans are turned off to save electricity",
+      "That the keyboard layout is set to random symbols",
+      "That boot mode, security/hardware options, and boot order match the approved build standard",
+      "That the screen saver colors match the company logo"
+    ],
+    "a": 2,
+    "w": "BIOS/UEFI settings control how the hardware starts up and which security and hardware features are active."
+  },
+  {
+    "q": "Why do teams export or save a baseline configuration profile after setting up the first server in a batch?",
+    "o": [
+      "To delete the operating system from the hard drives",
+      "To avoid ever writing down any server details",
+      "Because servers cannot save settings internally",
+      "To apply consistent settings to matching servers and spot if settings change later"
+    ],
+    "a": 3,
+    "w": "A saved baseline profile makes repeatable builds faster and helps catch unexpected configuration changes."
+  }
 ]},
 
 {n:"Storage & hardware validation", d:"Disks, RAID and hardware tests: find faults now, not when the plant is running.",
@@ -413,9 +533,39 @@ var L = [
 ["STO","Present storage to the server","The storage engineer creates the LUN (a slice of SAN storage) and allows only this server to see it: by IQN for iSCSI, or by WWPN zoning on the FC switches. Wrong access can expose another system’s data.",""],
 ["STO","Verify paths and performance","Confirm the LUN appears down both paths, the multipathing policy is correct and read/write speed meets the target before any data is placed on it.",""]
 ], q:[
-{q:"You have four 1.92 TB SSDs for a high-IOPS plant database volume where write latency matters and you must survive a disk failure without long parity rebuild delays. Which RAID level fits best, and what is the usable capacity?",o:["RAID 5 — 5.76 TB usable, zero write penalty","RAID 10 — 3.84 TB usable, mirrors striped pairs for low write latency and fast rebuilds","RAID 6 — 3.84 TB usable, fastest random write performance","RAID 1 — 7.68 TB usable across all four disks"],a:1,w:"RAID 10 stripes across mirrored pairs (50% usable = 3.84 TB), avoiding parity calculation overhead and rebuilding much faster than RAID 5/6."},
-{q:"A storage array holds six 10 TB nearline HDDs for bulk video/historian archiving. Why is RAID 6 strongly preferred over RAID 5 here?",o:["RAID 6 doubles sequential read speed compared to RAID 5","Rebuilding a 10 TB drive takes many hours under heavy load; RAID 6’s dual parity protects against a second drive failing during the rebuild","RAID 5 cannot address disks larger than 2 TB","RAID 6 requires only two physical disks"],a:1,w:"With multi-terabyte drives, rebuild windows are long enough that a second disk failure or unrecoverable read error (URE) in RAID 5 can destroy the array."},
-{q:"The Storage Engineer presents a 2 TB SAN LUN over Fibre Channel, but the OS sees two separate 2 TB disks (/dev/sdb and /dev/sdc) instead of one redundant device. What is missing?",o:["The Storage Engineer zoned both HBA WWPNs to the same switch instead of separate fabrics","Host multipathing software (such as MPIO / device-mapper-multipath) is not enabled or configured to coalesce the dual paths","RAID 1 was not configured on the Fibre Channel HBA card","The LUN must be formatted as FAT32 before multipathing recognizes it"],a:1,w:"Seeing N separate block devices for one LUN means dual paths are reaching the host, but MPIO/multipathing has not yet combined them into a single resilient logical path."}
+  {
+    "q": "In simple terms, what does RAID do when multiple drives are grouped together in a server?",
+    "o": [
+      "Combines drives for redundancy and/or performance so a single drive fault doesn't immediately stop everything",
+      "Doubles the monitor size automatically",
+      "Turns physical hard drives into wireless antennas",
+      "Deletes backups every hour"
+    ],
+    "a": 0,
+    "w": "RAID groups drives so data or system volumes have protection and/or speed depending on the RAID type chosen."
+  },
+  {
+    "q": "Before handing a server over for production, you run hardware diagnostics and test pulling one power cord (when safe). What are you checking?",
+    "o": [
+      "Whether the server can brew coffee",
+      "That hardware components are healthy and redundancy works as expected",
+      "That the network cable can be thrown away",
+      "That all cooling fans stop spinning"
+    ],
+    "a": 1,
+    "w": "Testing hardware health and failover before go-live catches faults early while it is still safe to fix them."
+  },
+  {
+    "q": "When storage from a SAN is presented to a server using two paths, what is the basic goal of multipathing?",
+    "o": [
+      "Keep the server connected to its storage even if one cable or switch path has a problem",
+      "Store passwords inside the network switch",
+      "Disconnect the storage whenever a user logs in",
+      "Make the server use twice as much electricity"
+    ],
+    "a": 0,
+    "w": "Dual paths and multipathing give storage a backup route if one path goes down."
+  }
 ]},
 
 {n:"OS / hypervisor build", d:"Installing the operating system the right way for plant software.",
@@ -430,9 +580,39 @@ var L = [
 ["NET","Verify server and switch match","Check LACP mode, VLANs and MTU agree on both sides, link lights are up and fibre optics report healthy light levels.",""],
 ["CMP","Activate OS licensing & UPS shutdown","Activate Windows/RHEL/ESXi licenses using offline KMS, MAK, or local satellite repositories (never expose OT servers to the public internet for activation), and configure the UPS shutdown agent/daemon so the host powers down cleanly if battery runtime drops below safe threshold during an extended outage.","Like registering the machine's operating permit locally and wiring an automatic safe-stop relay when backup battery power gets critically low."]
 ], q:[
-{q:"A SCADA vendor certifies their software strictly on RHEL 8.8 or Windows Server 2019 LTSC, while your corporate IT team offers a brand-new Windows Server 2025 template. Which should you deploy?",o:["Windows Server 2025, because vendor certification matrices are optional guidelines","The exact vendor-certified OS build (RHEL 8.8 or Windows Server 2019 LTSC) hardened to company baseline, because uncertified OS versions void vendor support during plant outages","Any Linux distribution with the same kernel major version","An unpatched factory ISO from 2019 with Windows Update permanently disabled"],a:1,w:"In OT/plant environments, running an uncertified OS can invalidate application support when critical process software misbehaves."},
-{q:"Why should you deploy the vendor-customized hypervisor/OS image (such as Dell Customized ESXi + iSM or HPE Custom Image + AMS) rather than a generic upstream ISO?",o:["Generic ISOs cannot boot on UEFI servers","Vendor images include validated NIC/HBA/PERC drivers and out-of-band management agents so hardware health, storage paths, and sensor telemetry report accurately to iDRAC/iLO","Vendor images automatically include free enterprise licenses","Generic ISOs disable all PCIe slots by default"],a:1,w:"Out-of-box generic images often lack storage/NIC driver tuning and management agents needed for hardware alerting and firmware inventory."},
-{q:"After configuring a 2-port LACP bond on a Linux host for VLAN 140, the interface stays down even though link lights are green. Which mismatch explains this?",o:["The switch ports are configured as static etherchannel (mode on) without LACP negotiation, or VLAN 140 is not tagged on the switch trunk","Green link lights mean fiber polarity is reversed","LACP requires at least four physical cables to reach minimum quorum","NTP is not yet synchronized with the domain controller"],a:0,w:"Physical layer link-up only proves Layer 1 signal; LACP requires active/passive LACP frames on both ends and matching trunk VLAN tags."}
+  {
+    "q": "You are installing the operating system or hypervisor for a plant application. Which version should you install?",
+    "o": [
+      "An unsupported test build that breaks the plant app",
+      "The approved and vendor-certified OS/hypervisor version for that application",
+      "Any random version found on a personal USB stick",
+      "No OS at all, leaving the screen blank"
+    ],
+    "a": 1,
+    "w": "Plant applications often require a specific certified OS or hypervisor version to run reliably and stay supported."
+  },
+  {
+    "q": "After installing the OS, why do you install vendor drivers/tools and check NIC teaming and VLANs?",
+    "o": [
+      "So the mouse cursor turns into a cartoon character",
+      "To disconnect the server from all networks permanently",
+      "To skip checking link status",
+      "So the OS can talk properly to the server hardware and connect to the right network segments"
+    ],
+    "a": 3,
+    "w": "Proper drivers and matching VLAN/teaming settings ensure hardware features and network traffic work reliably."
+  },
+  {
+    "q": "During OS setup, you configure time sync (NTP) and role-based access (RBAC). Why is role-based access helpful?",
+    "o": [
+      "Everyone logs in as full administrator for every task",
+      "Nobody is allowed to log in even during maintenance",
+      "Passwords are never needed by anyone",
+      "People get the access needed for their job without everyone having unrestricted admin rights"
+    ],
+    "a": 3,
+    "w": "Role-based access limits accidental changes and keeps permissions aligned with each team member's job."
+  }
 ]},
 
 {n:"Agents, monitoring & security", d:"Making sure problems are seen early and the server is protected.",
@@ -446,9 +626,39 @@ var L = [
 ["SEC","Run a vulnerability scan","A scan checks for known weaknesses. Fix findings, or formally accept the risk with a named owner.",""],
 ["SEC","Update OT inventory and records","Record the server in the OT asset inventory and security records. IEC 62443 expects a maintained inventory of assets, their zones and conduits; ISO 27001 expects related security documentation. This closes the governance loop after go-live.","Like updating the plant’s official asset register and zone map so auditors and the next shift know exactly what was added and where it sits."]
 ], q:[
-{q:"Monitoring agents are installed and dashboards show green metrics, yet you are required to trigger a synthetic test alert that creates a ticket. What failure does this commonly catch?",o:["Whether the server’s RAID battery is fully charged","Broken alert routing, wrong severity mapping, suppressed notification rules, or missing integration credentials between the monitoring server and ticketing queue","Whether the server’s BIOS clock is set to local time instead of UTC","Whether the SAN switch firmware matches the server NIC driver"],a:1,w:"Dashboards polling data does not prove alerts actually route through notification policies into an on-call engineer's ticket queue."},
-{q:"Under IEC 62443, how should firewall rules between the Industrial DMZ and Level 2 OT zone be structured?",o:["Allow all TCP/UDP traffic between DMZ and OT subnets and rely on host antivirus","Implement explicit allow-list conduit rules restricted to exact source/destination IPs, required ports/protocols, and documented operational justification, with default deny","Use a single shared 'any-any' rule during commissioning and tighten it six months later","Allow direct RDP/SSH from corporate laptops straight into Level 2 servers"],a:1,w:"IEC 62443 defines conduits with strict least-privilege traffic flows; 'any-any' rules violate zone segmentation."},
-{q:"A pre-production vulnerability scan flags a medium-severity TLS cipher finding on a legacy plant interface that cannot be upgraded without breaking PLC communication. What is the proper governance step?",o:["Delete the finding from the scan report so the server passes go-live","Document a formal risk exception with compensating controls (such as strict firewall conduit isolation) and obtain sign-off from the designated system/risk owner","Disable the firewall on that interface to see if a newer cipher negotiates","Ignore the report because vulnerability scans only apply to corporate IT"],a:1,w:"When a technical fix would break certified OT operations, formal risk acceptance with compensating controls and an accountable owner is required."}
+  {
+    "q": "Monitoring, security, and backup agents are installed on a new server. How do you know alerts actually work?",
+    "o": [
+      "Uninstall the agents right after rebooting",
+      "Assume they work without ever checking the console",
+      "Turn off all alerts so nobody gets bothered",
+      "Verify the server reports in and run a test alert to confirm notifications/tickets come through"
+    ],
+    "a": 3,
+    "w": "Testing an alert end-to-end confirms monitoring is actually watching the server and notifying the right place."
+  },
+  {
+    "q": "Why should alert thresholds be set thoughtfully for the server's workload instead of leaving noisy defaults?",
+    "o": [
+      "So the alarm sounds every 10 seconds for no reason",
+      "Because thresholds cannot be changed",
+      "So critical problems never trigger a warning",
+      "To avoid constant false alarms that cause engineers to ignore real warnings"
+    ],
+    "a": 3,
+    "w": "Good thresholds help teams spot real issues early without getting flooded by false alarms."
+  },
+  {
+    "q": "What is the final step after security checks and firewall rules are set for a newly built server?",
+    "o": [
+      "Delete all records of where the server is located",
+      "Leave the inventory blank and keep the setup a secret",
+      "Update the asset inventory and security/zone records so documentation matches reality",
+      "Skip documenting allowed network paths"
+    ],
+    "a": 2,
+    "w": "Keeping asset and zone records up to date ensures the team and auditors know what is running and where it sits."
+  }
 ]},
 
 {n:"Resilience testing", d:"Break it on purpose, safely, so the plant never finds the weakness first.",
@@ -462,9 +672,39 @@ var L = [
 ["INF","Confirm local resilience","If the WAN or corporate IT is down the plant must keep running, so DNS, time and logins must work locally.",""],
 ["STO","Test storage path loss","Disable one SAN path (a switch port or controller) and confirm the server keeps its storage without errors. Then restore the path.",""]
 ], q:[
-{q:"During resilience testing, you unplug Power Cord A to test PSU failover, and the server immediately powers off. What is the most likely root cause?",o:["The server’s CMOS battery is dead","Power Cord B was either plugged into a dead/unpowered PDU outlet, seating was loose, or PSU2 was faulted/disabled in iDRAC before the test","RAID 1 requires both power supplies to spin the disks","iDRAC automatically shuts down the host whenever one AC feed is lost"],a:1,w:"Testing PSU failover before go-live catches dead B-feeds, unseated cords, or failed standby PSUs before production relies on them."},
-{q:"To validate SAN multipathing on a live test volume, the Storage Engineer disables FC Switch A’s host port while I/O is running. What confirms a successful test?",o:["The server reboots cleanly and remounts the LUN after startup","I/O pauses briefly (a few seconds) while MPIO fails over to Switch B with zero application errors or volume disconnects, and automatically rebalances when Switch A is restored","The LUN switches to read-only mode until the Storage Engineer manually rescans","One of the RAID 1 OS disks drops offline and begins rebuilding"],a:1,w:"Healthy multipathing absorbs a single fabric or HBA path loss transparently without dropping the filesystem or crashing the application."},
-{q:"Why must local DNS caching/resolution, local NTP strata, and cached/local emergency credentials be verified during resilience testing?",o:["To reduce monthly internet bandwidth charges at the plant","If the corporate WAN link goes down, the plant must continue operating as an island without authentication timeouts or name-resolution stalls","Because Fibre Channel switches require local DNS to route frames","Because iDRAC refuses local console logins when the WAN is up"],a:1,w:"Plant survivability depends on local autonomy when WAN connectivity to corporate data centers is severed."}
+  {
+    "q": "Why do engineers run resilience tests\u2014like testing a restart, failover, or simulated fault\u2014before go-live?",
+    "o": [
+      "To spot weak points safely before live plant operations depend on the system",
+      "Just to waste time at the end of a project",
+      "Because testing guarantees hardware will never wear out",
+      "To break the server permanently on purpose"
+    ],
+    "a": 0,
+    "w": "Controlled resilience testing uncovers weak spots early so they can be fixed before production starts."
+  },
+  {
+    "q": "During a test, you check whether a backup can be restored and whether workloads fail over cleanly. Why is restoring a backup important?",
+    "o": [
+      "Backup files automatically fix broken cables",
+      "You only ever need to back up once and never test it",
+      "It proves the backup is actually usable if you ever need to recover data",
+      "Restoring a backup deletes all other servers"
+    ],
+    "a": 2,
+    "w": "A backup is only useful if you know it can be restored cleanly when needed."
+  },
+  {
+    "q": "Why is it important to check that local essentials (like local DNS, time, or local access) work if the wide-area link (WAN) drops?",
+    "o": [
+      "To turn off all local clocks",
+      "So the server can connect to the public internet faster",
+      "So the site can keep running locally even if the connection to outside sites is down",
+      "Because WAN links never go down anywhere"
+    ],
+    "a": 2,
+    "w": "Checking local resilience helps a plant stay steady even when external/WAN links are interrupted."
+  }
 ]},
 
 {n:"Go-live & handover", d:"The final hand-off: proof it works, paperwork complete, sign-offs done.",
@@ -477,9 +717,39 @@ var L = [
 ["INF","Register for vendor support","Register with Dell SupportAssist (HP: Insight Remote Support) if OT policy allows; otherwise document how to raise a support case.",""],
 ["ALL","Post-implementation review","Hold a short review: what worked, what did not, and what to improve next time.",""]
 ], q:[
-{q:"Compute, Network, and Storage engineers have completed their tasks, but the Site Engineer has not yet verified UPS load and physical labelling, and the CMDB record is incomplete. Can the server go live?",o:["Yes, because software and network readiness are the only mandatory gates","No — production handover requires formal sign-off from every owning discipline plus completed as-built documentation and CMDB/OT inventory records","Yes, as long as the shift supervisor verbally approves it","Yes, provided a post-implementation review is scheduled within 90 days"],a:1,w:"Every discipline owns distinct operational risks; incomplete physical/CMDB records leave night-shift responders blind during incidents."},
-{q:"What is the purpose of taking a full post-build backup / golden image right after final hardening and sign-off?",o:["It replaces the need for SAN snapshots or daily database backups","It preserves a verified, clean, patched recovery baseline so the server can be restored rapidly after catastrophic failure without repeating the entire onboarding build","It compresses the OS partition to free up 50% more disk space","It automatically registers the server with Dell SupportAssist / HPE Insight"],a:1,w:"A known-good post-build image drastically cuts Mean Time to Recovery (MTTR) if bare-metal recovery is ever needed."},
-{q:"During the go-live change window, an unexpected application service fails to start after cutover and cannot be resolved within the allotted troubleshooting window. What should happen?",o:["Keep troubleshooting past the change window into morning plant startup","Execute the pre-tested rollback plan within the change window, restore service stability, and analyze root cause offline","Disable the firewall and EDR agents permanently to see if they caused the block","Force-reboot the SAN switches to clear cached sessions"],a:1,w:"A disciplined change window protects plant production by triggering the tested rollback before maintenance overruns into live operations."}
+  {
+    "q": "Before a server moves into live production, what must happen during handover?",
+    "o": [
+      "Owning engineers sign off their parts, documentation/records are updated, and a rollback plan is ready",
+      "Throw away the rack diagram and port list",
+      "Skip checking if anyone is ready to support it",
+      "Rush it live without telling anyone or finishing records"
+    ],
+    "a": 0,
+    "w": "Proper sign-off, complete documentation, and a rollback plan keep go-live organized and safe."
+  },
+  {
+    "q": "Why do teams take a clean post-build backup or image once setup and sign-off are finished?",
+    "o": [
+      "So you never have to monitor the server again",
+      "To have a known-good starting point to recover faster if something major goes wrong later",
+      "To fill up all remaining disk space immediately",
+      "To replace everyday operational checks"
+    ],
+    "a": 1,
+    "w": "A known-good post-build backup gives a clean recovery baseline if a major issue occurs later."
+  },
+  {
+    "q": "If an unexpected problem happens during a go-live change window and cannot be safely fixed in time, what is good practice?",
+    "o": [
+      "Blame the weather and walk away",
+      "Follow the planned rollback steps cleanly within the change window instead of panicking or overrunning blindly",
+      "Keep clicking random settings past the change window with no plan",
+      "Pull every cable out of the rack"
+    ],
+    "a": 1,
+    "w": "Having and using a clear rollback plan protects live operations when a change doesn't go as planned."
+  }
 ]}
 ];
 
