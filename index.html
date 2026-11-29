@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server Onboarding: Basics</title><style>
+:root{--bg:#f4f6fa;--sf:#fff;--tx:#1b2433;--mu:#5b667a;--ac:#2f5fd0;--ok:#1e8e4e;--bd:#d9dfeb}
+*{box-sizing:border-box;font-style:normal}
+body{margin:0;background:var(--bg);color:var(--tx);font:normal 15px/1.55 sans-serif}
+main{max-width:1100px;width:94%;margin:0 auto;padding:0 12px 36px}
+header{padding:12px 0 8px;border-bottom:1px solid var(--bd)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}h2{font-size:20px;margin:16px 0 8px}h3{margin:0 0 6px;font-size:17px}
+.bar{height:8px;background:#dbe2ef;border-radius:99px;overflow:hidden;margin-top:8px}.bar>div{height:100%;background:var(--ac);width:0;transition:width .3s}
+.mu{color:var(--mu);font-size:13px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:18px 20px;margin:12px 0;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.lv{background:var(--sf);border:1.5px solid var(--bd);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit;color:var(--tx)}
+.lv:hover:not(.lock){border-color:var(--ac)}.lv.lock{opacity:.55;cursor:default}.lv.dn{border-color:var(--ok)}
+.b{display:inline-flex;align-items:center;justify-content:center;background:var(--ac);color:#fff;border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;margin:6px 8px 0 0;text-decoration:none;min-height:44px}
+.b.g{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}.b.big{font-size:17px;padding:14px 26px;background:var(--ok)}.b:disabled{opacity:.45;cursor:default}
+.say{background:#fef9c3;color:#713f12;border-radius:12px;padding:11px 14px;margin:12px 0}
+.like{background:#fef9c3;color:#713f12;border-radius:12px;padding:10px 14px;margin:10px 0}
+.why{background:#ecfdf5;color:#065f46;border-radius:12px;padding:10px 14px;margin:10px 0}
+.kt{background:#eff6ff;color:#1e3a8a;border-radius:12px;padding:10px 14px;margin:10px 0}.kg{display:grid;gap:8px 18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:6px}
+.ok{background:#ecfdf5;color:#065f46;border-radius:12px;padding:10px 14px;margin:10px 0}.bad{background:#fef2f2;color:#991b1b;border-radius:12px;padding:10px 14px;margin:10px 0}
+.o{display:block;width:100%;text-align:left;background:var(--sf);color:var(--tx);border:1.5px solid var(--bd);border-radius:12px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--ac)}.o.r{border-color:var(--ok);background:#ecfdf5;color:#065f46}.o.w{border-color:#c0392b;background:#fef2f2;color:#991b1b}
+.dots{display:flex;gap:6px;margin:8px 0}.dot{width:10px;height:10px;border-radius:50%;background:#cbd5e1}.dot.on{background:var(--ac)}.dot.dn{background:var(--ok)}
+svg{width:100%;max-width:640px;height:auto;display:block;margin:6px auto}.cap{text-align:center;color:var(--mu);font-size:13px;margin-bottom:8px}
+.two{display:grid;gap:18px;grid-template-columns:1fr}@media(min-width:900px){.two.f{grid-template-columns:1fr 1fr}}
+.ico{font-size:30px}details summary{cursor:pointer;font-weight:700;margin:6px 0}
+@media (prefers-color-scheme:dark){:root{--bg:#10151f;--sf:#1a2230;--tx:#e8edf6;--mu:#9aa6bb;--ac:#7aa2ff;--bd:#2c374a}.lv,.o{background:var(--sf)}}
+</style></head><body><main>
+<header><div class="row"><h1>📘 Basics Academy: start here</h1><span class="mu">Step 1 of 2</span></div></header>
+<div class="say">New to server onboarding? Do the basics for your role first. Each course has 5 short levels with pictures and a quick check after every level. When you finish, a <b>Continue</b> button takes you straight to the Server Onboarding Training for your role.</div>
+<h2>Choose your role</h2><div class="grid" id="g" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div>
+<p class="mu" style="margin-top:18px">Already experienced? <a href="index.html">Go straight to the Server Onboarding Training</a>.</p>
+</main><script>
+var C=[{"id": "SITE", "slug": "site", "name": "Site Engineer", "emoji": "🏭", "intro": "You look after everything physical: the rack, power, cooling, cables, labels and records. These basics give you the words and habits you need before you rack and cable your first server.", "n": 5, "pts": ["Racks, power, cooling, cabling", "Labels, records, safe live-site work"], "lv": ["The rack room and the rack", "Power", "Cooling and airflow", "Cabling and labelling", "Records, warranty and live-site habits"]}, {"id": "CMP", "slug": "compute", "name": "Compute Engineer", "emoji": "🖥️", "intro": "You own the server itself: remote management, firmware, RAID, the operating system, monitoring and backups. These basics explain what is inside the machine and the ideas behind every build step.", "n": 5, "pts": ["Server parts, iDRAC, RAID", "Operating systems, monitoring, backups"], "lv": ["Meet the server", "Remote management and start-up", "Storage inside the server", "Operating systems and daily plumbing", "Keeping it healthy"]}, {"id": "NET", "slug": "network", "name": "Network Engineer", "emoji": "🌐", "intro": "You own the switches, VLANs, IP addresses, firewalls and network security. These basics cover how networks work, how servers connect, and how plant networks are protected.", "n": 5, "pts": ["IP, VLANs, switches, links", "Firewalls, OT security, troubleshooting"], "lv": ["Network basics", "Switch ports, VLANs and links", "Networks for servers", "Security basics for plant networks", "Checking and troubleshooting"]}, {"id": "STO", "slug": "storage", "name": "Storage Engineer", "emoji": "🗃️", "intro": "You own the SAN: array and fabric cabling, capacity, LUNs, zoning or iSCSI access, multipathing and storage monitoring. These basics build the vocabulary from disks to multipathing.", "n": 5, "pts": ["Disks, SAN, Fibre Channel, iSCSI", "Zoning, LUNs, multipathing"], "lv": ["Storage basics", "SAN building blocks", "Zoning and giving storage to a server", "Keeping storage available", "Running and checking storage"]}];
+var h="";C.forEach(function(c){var n=0;try{var s=JSON.parse(localStorage.getItem("soa_b_"+c.slug));if(s&&s.done)for(var k in s.done)if(s.done[k])n++}catch(e){}
+ h+='<a class="lv '+(n==c.n?"dn":"")+'" href="basics-'+c.slug+'.html" style="text-decoration:none"><div style="font-size:34px">'+c.emoji+'</div><h3>'+c.name+'</h3><div class="mu">'+c.intro+'</div><ul class="mu" style="margin:8px 0;padding-left:18px">'+c.pts.map(function(p){return "<li>"+p+"</li>"}).join("")+'</ul><b style="color:var(--ac)">'+(n==c.n?"✅ Completed. Review":(n?"▶ Continue ("+n+"/"+c.n+" levels)":"▶ Start (5 levels)"))+'</b></a>'});
+document.getElementById("g").innerHTML=h;
+</script></body></html>
