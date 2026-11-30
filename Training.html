@@ -236,7 +236,7 @@ p { margin: 6px 0 12px; }
 <header>
   <div class="row">
     <h1>🖥️ Server Onboarding Academy</h1>
-    <span style="color:var(--mu);font-size:13px"><a href="./basics.html" style="color:var(--ac)">← Basics Academy</a> &nbsp;|&nbsp; <a href="./simulation.html" style="color:var(--ac)">Rack Simulator</a></span>
+    <span style="color:var(--mu);font-size:13px"><a href="./basics.html" style="color:var(--ac)">← Basics Academy</a> &nbsp;|&nbsp; <a href="./simulation.html" style="color:var(--ac)">Rack Simulator</a> &nbsp;|&nbsp; <a href="#" onclick="return startFresh()" style="color:var(--ac)">🔄 Start fresh</a></span>
     <span id="rank" class="tag ALL">Rookie</span>
   </div>
   <div class="bar"><i id="fill" style="width:0%"></i></div>
@@ -757,6 +757,17 @@ var L = [
 /* ========== STATE ========== */
 var S = JSON.parse(localStorage.getItem("soa") || '{"read":{},"q":{},"wrong":{},"role":null}');
 if(!S.wrong) S.wrong = {};
+if(!S.read) S.read = {};
+if(!S.q) S.q = {};
+if(!S.byRole) S.byRole = {};
+/* progress is kept separately for each role, so switching role never mixes scores */
+function switchRole(r){
+  if(S.role){ S.byRole[S.role] = {read:S.read, q:S.q, wrong:S.wrong}; }
+  var p = S.byRole[r] || {};
+  S.role = r; S.read = p.read || {}; S.q = p.q || {}; S.wrong = p.wrong || {};
+  delete S.byRole[r]; lastWrong = {};
+}
+function startFresh(){if(!confirm("Start fresh? This clears ALL Academy progress and scores saved in this browser (Basics, Training and the scoring summary).")){return false}try{Object.keys(localStorage).forEach(function(k){if(k==="soa"||k.indexOf("soa_")===0)localStorage.removeItem(k)})}catch(e){}location.href="./basics.html";return false}
 var lastWrong = {};
 var cur = -1, step = 0, phase = "home";
 function save(){ localStorage.setItem("soa", JSON.stringify(S)); }
@@ -777,7 +788,16 @@ function need(i){
   if(!S.role) return L[i].t.map(function(_,j){return j;});
   return L[i].t.map(function(t,j){ return isRequired(i,j) ? j : -1; }).filter(function(j){return j>=0;});
 }
+/* a level with no steps owned by the selected role is optional "Good to know": never locked, never scored */
+function isOpt(i){ return !!S.role && need(i).length===0; }
+function scoredLevels(){ return L.filter(function(_,i){ return !isOpt(i); }).length; }
+function gateOk(i){
+  if(isOpt(i)) return true;
+  for(var k=0;k<i;k++){ if(!isOpt(k) && !done(k)) return false; }
+  return true;
+}
 function done(i){
+  if(isOpt(i)) return false;
   var l=L[i], nd=need(i);
   return nd.every(function(j){return S.read[i+"."+j];}) && l.q.every(function(_,j){return S.q[i+"."+j];});
 }
@@ -788,20 +808,22 @@ function xp(){
     var li = parseInt(parts[0],10), ti = parseInt(parts[1],10);
     if(isRequired(li, ti)) total += 10;
   });
-  Object.keys(S.q).forEach(function(){ total += 15; });
+  Object.keys(S.q).forEach(function(id){
+    if(!isOpt(parseInt(id.split(".")[0],10))) total += 15;
+  });
   return total;
 }
 function mx(){
   var total = 0;
   L.forEach(function(l,i){
     need(i).forEach(function(){ total += 10; });
-    total += l.q.length * 15;
+    if(!isOpt(i)) total += l.q.length * 15;
   });
   return total || 1;
 }
 function head(){
   document.getElementById("xp").textContent = xp()+" XP";
-  document.getElementById("pct").textContent = L.filter(function(_,i){return done(i);}).length+"/9 levels";
+  document.getElementById("pct").textContent = L.filter(function(_,i){return done(i);}).length+"/"+scoredLevels()+" levels";
   document.getElementById("fill").style.width = Math.min(100, Math.round(xp()/mx()*100))+"%";
   var ranks=["Rookie","Learner","Builder","Specialist","Expert","Master"];
   document.getElementById("rank").textContent = ranks[Math.min(ranks.length-1, Math.floor(xp()/80))];
@@ -1717,25 +1739,29 @@ function home(){
   <div class="grid">`;
   L.forEach(function(l,i){
     var nd = need(i), n = nd.filter(function(j){return S.read[i+"."+j];}).length;
-    var ok = i===0 || done(i-1);
-    h += `<button class="lvl" ${ok?"":"disabled"} onclick="startLevel(${i})">
-      <b>${done(i)?"✅ ":ok?"":"🔒 "}Level ${i+1}</b><br>${l.n}
-      <small>${S.role ? (nd.length ? n+"/"+nd.length+" required steps" : "no required steps for your role") : "select a role first"}</small>
+    var ok = S.role ? gateOk(i) : i===0;
+    h += `<button class="lvl" ${ok?"":"disabled"} style="${isOpt(i)?'opacity:.8;border-style:dashed':''}" onclick="startLevel(${i})">
+      <b>${done(i)?"✅ ":isOpt(i)?"📖 ":ok?"":"🔒 "}Level ${i+1}</b><br>${l.n}
+      <small>${S.role ? (nd.length ? n+"/"+nd.length+" required steps" : "Optional for your role: good to know, not scored") : "select a role first"}</small>
     </button>`;
   });
   h += `</div>
   <div class="row" style="margin-top:20px;justify-content:flex-start;flex-wrap:wrap">
     <button class="b" style="max-width:240px;margin-top:0" onclick="phase='summary';render()">📊 View Scoring Summary</button>
-    <button class="b g" style="max-width:220px;margin-top:0" onclick="if(confirm('Reset all progress and attempt logs?')){S={read:{},q:{},wrong:{},role:S.role};lastWrong={};save();home()}">Reset progress</button>
+    <button class="b g" style="max-width:220px;margin-top:0" onclick="if(confirm('Reset Training progress and attempt logs for all roles? (Your role stays selected.)')){S={read:{},q:{},wrong:{},byRole:{},role:S.role};lastWrong={};save();home()}">Reset Training progress</button>
   </div>`;
   document.getElementById("app").innerHTML = h;
   head();
 }
-function setRole(r){ S.role = r; save(); home(); }
+function setRole(r){ switchRole(r); save(); home(); }
 
 function startLevel(i){
   if(!S.role){
     toast("Select your job role first");
+    return;
+  }
+  if(!gateOk(i)){
+    toast("Complete the earlier required levels first");
     return;
   }
   cur = i; step = 0; phase = "level-intro";
@@ -1795,7 +1821,8 @@ function render(){
 
   else if(phase === "quiz"){
     var all = need(cur).every(function(j){return S.read[cur+"."+j];});
-    h += `<h2>Boss quiz — Level ${cur+1}</h2>`;
+    h += `<h2>${isOpt(cur) ? "Practice quiz" : "Boss quiz"} — Level ${cur+1}</h2>`;
+    if(isOpt(cur)) h += `<div class="tip">📖 This level is <b>optional</b> for the ${N[S.role]}. It is good to know, and these answers are <b>not scored</b>.</div>`;
     if(!S.role){
       h += `<p>Select your job role on the home screen first.</p>
       <button class="b g" style="max-width:260px" onclick="home()">← Back home</button>`;
@@ -1823,14 +1850,16 @@ function render(){
         }
         h += `</div>`;
       });
-      if(done(cur)){
-        h += `<div class="card"><b class="good">🎉 Level ${cur+1} complete! All questions passed.</b>
+      if(done(cur) || (isOpt(cur) && l.q.every(function(_,j){ return S.q[cur+"."+j]; }))){
+        h += `<div class="card"><b class="good">${isOpt(cur) ? "📖 Practice finished for Level "+(cur+1)+" (not scored)." : "🎉 Level "+(cur+1)+" complete! All questions passed."}</b>
         <div class="row" style="margin-top:10px;justify-content:flex-start;flex-wrap:wrap">
           ${cur < L.length-1 ? `<button class="b" style="max-width:260px;margin-top:0" onclick="startLevel(${cur+1})">Next level →</button>` : `<button class="b sec" style="max-width:260px;margin-top:0" onclick="phase='summary';render()">🏆 View Final Scoring Summary</button>`}
           <button class="b g" style="max-width:220px;margin-top:0" onclick="phase='summary';render()">📊 Scoring Summary</button>
         </div></div>`;
       } else {
-        h += `<div class="tip">🔒 Answer all ${l.q.length} questions correctly to unlock the next level.</div>`;
+        h += isOpt(cur)
+          ? `<div class="tip">Practice is optional. You can go back to the levels at any time.</div>`
+          : `<div class="tip">🔒 Answer all ${l.q.length} questions correctly to unlock the next level.</div>`;
       }
     }
   }
@@ -1838,6 +1867,7 @@ function render(){
     else if(phase === "summary"){
     var totalQ = 0, passedQ = 0, firstTryQ = 0, totalWrongAttempts = 0;
     L.forEach(function(lvl, li){
+      if(isOpt(li)) return;
       lvl.q.forEach(function(q, qi){
         totalQ++;
         var qid = li+"."+qi;
@@ -1851,10 +1881,11 @@ function render(){
     });
     var accuracy = (passedQ + totalWrongAttempts) > 0 ? Math.round((passedQ / (passedQ + totalWrongAttempts)) * 100) : 100;
     var completedLevels = L.filter(function(_, li){ return done(li); }).length;
+    var scoredCount = scoredLevels();
 
     h += `<div class="card">
       <h2>📊 Training & Scoring Summary</h2>
-      <p><b>Role:</b> ${S.role ? N[S.role] : "Not selected"} &nbsp;|&nbsp; <b>Total Score:</b> ${xp()} / ${mx()} XP &nbsp;|&nbsp; <b>Levels Completed:</b> ${completedLevels}/9</p>
+      <p><b>Role:</b> ${S.role ? N[S.role] : "Not selected"} &nbsp;|&nbsp; <b>Total Score:</b> ${xp()} / ${mx()} XP &nbsp;|&nbsp; <b>Levels Completed:</b> ${completedLevels}/${scoredCount}</p>
       <div class="grid" style="margin:14px 0">
         <div class="card" style="margin:0;padding:14px;background:var(--bg)">
           <div style="font-size:12px;color:var(--mu)">QUESTIONS PASSED</div>
@@ -1873,6 +1904,12 @@ function render(){
       <h3>Level-by-Level Breakdown & Wrong Answer Log</h3>`;
 
     L.forEach(function(lvl, li){
+      if(isOpt(li)){
+        h += `<div class="card" style="margin:10px 0;padding:14px 16px;opacity:.8">
+          <div class="row"><b>📖 Level ${li+1}: ${lvl.n}</b>
+          <span style="font-size:13px;color:var(--mu)">Optional for your role · not scored</span></div></div>`;
+        return;
+      }
       var nd = need(li);
       var readCount = nd.filter(function(j){ return S.read[li+"."+j]; }).length;
       var qPassedCount = lvl.q.filter(function(_, qi){ return S.q[li+"."+qi]; }).length;
@@ -1947,7 +1984,7 @@ function answer(i,j,k){
     S.q[id] = 1;
     delete lastWrong[id];
     save();
-    toast("+15 XP — Correct!");
+    toast(isOpt(i) ? "Correct (practice only, not scored)" : "+15 XP — Correct!");
   } else {
     var chosen = qObj.o[k];
     if(!S.wrong[id]) S.wrong[id] = [];
@@ -1963,11 +2000,21 @@ function answer(i,j,k){
 function roleFromHash(){
   var m = /(?:^#|[#&])role=(SITE|CMP|NET|STO)\b/.exec(location.hash || "");
   if(!m) return false;
-  S.role = m[1]; save();
+  if(S.role !== m[1]) switchRole(m[1]);
+  save();
   try { history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
   return true;
 }
 roleFromHash();
+/* coming back with the Back button must not show (or re-save) stale in-memory progress */
+window.addEventListener("pageshow", function(e){
+  if(!e.persisted) return;
+  var r = S.role;
+  try { S = JSON.parse(localStorage.getItem("soa") || "{}"); } catch(x) { S = {}; }
+  if(!S.read) S.read = {}; if(!S.q) S.q = {}; if(!S.wrong) S.wrong = {}; if(!S.byRole) S.byRole = {};
+  if(!("role" in S)) S.role = null;
+  lastWrong = {}; home();
+});
 window.addEventListener("hashchange", function(){ if(roleFromHash()) home(); });
 home();
 </script>
