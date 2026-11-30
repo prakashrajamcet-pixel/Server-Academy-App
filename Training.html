@@ -236,6 +236,7 @@ p { margin: 6px 0 12px; }
 <header>
   <div class="row">
     <h1>🖥️ Server Onboarding Academy</h1>
+    <span style="color:var(--mu);font-size:13px"><a href="./basics.html" style="color:var(--ac)">← Basics Academy</a> &nbsp;|&nbsp; <a href="./simulation.html" style="color:var(--ac)">Rack Simulator</a></span>
     <span id="rank" class="tag ALL">Rookie</span>
   </div>
   <div class="bar"><i id="fill" style="width:0%"></i></div>
@@ -354,33 +355,33 @@ var L = [
     "q": "You open a newly delivered server box and notice a dent on the front bezel and one missing power cord listed on the PO. What should you do first?",
     "o": [
       "Rack the server anyway and ask someone else later",
+      "Sign as complete first so the delivery driver can leave faster",
       "Throw away the box so the rack area stays tidy",
-      "Take photos, note the issue on the delivery/receiving record, and report it before signing or racking",
-      "Sign as complete first so the delivery driver can leave faster"
+      "Take photos, note the issue on the delivery/receiving record, and report it before signing or racking"
     ],
-    "a": 2,
+    "a": 3,
     "w": "Taking photos and reporting damage or missing PO items right away protects the team's claim and stops faulty gear from going into a rack."
   },
   {
     "q": "You need to log a new Dell server in the asset register / CMDB before installation. Which detail uniquely identifies the hardware?",
     "o": [
-      "The room's wall paint code",
+      "The Service Tag on the pull-out tag or chassis label",
       "The color of the shipping tape on the outer carton",
-      "The technician's personal badge number",
-      "The Service Tag on the pull-out tag or chassis label"
+      "The room's wall paint code",
+      "The technician's personal badge number"
     ],
-    "a": 3,
+    "a": 0,
     "w": "Each server has a unique Service Tag (or serial number on HPE) used to track assets, support, and location in the CMDB."
   },
   {
     "q": "Before cabling a plant server, your team checks where it belongs across IT, DMZ, and OT plant zones. Why does this check happen early?",
     "o": [
+      "Because network cables only fit into certain wall colors",
       "To skip checking IP addresses or power later",
       "To make sure the server is placed in the approved zone with allowed connections before wiring begins",
-      "Because network cables only fit into certain wall colors",
       "Because OT servers cannot have a hostname"
     ],
-    "a": 1,
+    "a": 2,
     "w": "Checking zone placement early ensures the server goes into the right security zone and only connects where approved."
   }
 ]},
@@ -400,34 +401,34 @@ var L = [
   {
     "q": "You are helping mount a heavy 2U server into a cabinet on sliding rails. What is the safest way to rack it?",
     "o": [
+      "Rest it on top of another server without rails",
       "Use a two-person lift with proper rails and safe lifting habits",
       "Push it in by pulling on the power cords",
-      "Rest it on top of another server without rails",
       "Lift it alone with one hand while holding the door open"
     ],
-    "a": 0,
+    "a": 1,
     "w": "Heavy rack servers should be lifted by two people onto proper rails so nobody gets hurt and the hardware isn't dropped."
   },
   {
     "q": "A server has two power supplies (PSU 1 and PSU 2). How should you plug them in for power redundancy?",
     "o": [
       "Plug one cord into the wall and cut the plug off the second",
-      "Plug both power cords into the exact same single outlet",
       "Leave the second power cord coiled on the floor unplugged",
-      "Plug each power supply into a separate power strip (PDU) / feed"
+      "Plug each power supply into a separate power strip (PDU) / feed",
+      "Plug both power cords into the exact same single outlet"
     ],
-    "a": 3,
+    "a": 2,
     "w": "Connecting PSU 1 and PSU 2 to separate feeds/PDUs helps keep the server running if one power path has an issue."
   },
   {
     "q": "You finish plugging in power, network, and storage cables at the back of a rack. Why is labeling both ends of every cable so important?",
     "o": [
-      "It helps engineers trace cables quickly and avoid mistakes during routine work or an outage",
       "Labels replace the need to check switch ports",
-      "Labels are only needed for cables longer than 10 meters",
-      "Labels make Ethernet cables run faster"
+      "It helps engineers trace cables quickly and avoid mistakes during routine work or an outage",
+      "Labels make Ethernet cables run faster",
+      "Labels are only needed for cables longer than 10 meters"
     ],
-    "a": 0,
+    "a": 1,
     "w": "Clear labels at both ends save time and prevent accidental unplugging when troubleshooting or maintaining a rack."
   }
 ]},
@@ -446,12 +447,12 @@ var L = [
   {
     "q": "You power on a server for the first time and see a warning message during POST and in the System Event Log. What should you do?",
     "o": [
-      "Unplug the server immediately without reading the message",
-      "Check and note the error right away rather than ignoring it and moving on",
+      "Ignore it because every new server shows warnings at first boot",
       "Tape over the front status light so it looks normal",
-      "Ignore it because every new server shows warnings at first boot"
+      "Unplug the server immediately without reading the message",
+      "Check and note the error right away rather than ignoring it and moving on"
     ],
-    "a": 1,
+    "a": 3,
     "w": "POST and System Event Log messages highlight hardware or startup issues early while the server is still on the bench or test rack."
   },
   {
@@ -459,21 +460,21 @@ var L = [
     "o": [
       "Leave default login credentials unchanged forever",
       "Share one generic password on a sticky note on the rack",
-      "Connect the management port to an unapproved open network",
-      "Change default passwords and use named accounts or approved access controls"
+      "Change default passwords and use named accounts or approved access controls",
+      "Connect the management port to an unapproved open network"
     ],
-    "a": 3,
+    "a": 2,
     "w": "Replacing default passwords and using proper accounts keeps remote hardware access traceable and secure."
   },
   {
     "q": "Why do engineers set up accurate time (NTP) and alerts on a server's management controller?",
     "o": [
-      "So fault alerts reach the team and event timestamps match across systems during troubleshooting",
-      "Because the server cannot turn on without NTP",
       "So the front LED blinks in sync with office clocks",
-      "To erase old logs every five minutes"
+      "To erase old logs every five minutes",
+      "Because the server cannot turn on without NTP",
+      "So fault alerts reach the team and event timestamps match across systems during troubleshooting"
     ],
-    "a": 0,
+    "a": 3,
     "w": "Accurate time keeps logs aligned across devices, and alerts make sure issues are noticed quickly."
   }
 ]},
@@ -489,34 +490,34 @@ var L = [
   {
     "q": "A new server arrives with firmware versions that differ from your organization's approved baseline. What is the right approach?",
     "o": [
+      "Follow your team's approved baseline and vendor update steps rather than guessing",
       "Skip checking firmware versions completely",
       "Pull power while an update is still running to save time",
-      "Follow your team's approved baseline and vendor update steps rather than guessing",
       "Randomly mix untested firmware files from any website"
     ],
-    "a": 2,
+    "a": 0,
     "w": "Using the approved baseline ensures hardware and software stay compatible and supported."
   },
   {
     "q": "When checking BIOS/UEFI settings during a standard server build, what are you verifying?",
     "o": [
       "That all fans are turned off to save electricity",
-      "That the keyboard layout is set to random symbols",
       "That boot mode, security/hardware options, and boot order match the approved build standard",
-      "That the screen saver colors match the company logo"
+      "That the screen saver colors match the company logo",
+      "That the keyboard layout is set to random symbols"
     ],
-    "a": 2,
+    "a": 1,
     "w": "BIOS/UEFI settings control how the hardware starts up and which security and hardware features are active."
   },
   {
     "q": "Why do teams export or save a baseline configuration profile after setting up the first server in a batch?",
     "o": [
-      "To delete the operating system from the hard drives",
-      "To avoid ever writing down any server details",
       "Because servers cannot save settings internally",
-      "To apply consistent settings to matching servers and spot if settings change later"
+      "To avoid ever writing down any server details",
+      "To apply consistent settings to matching servers and spot if settings change later",
+      "To delete the operating system from the hard drives"
     ],
-    "a": 3,
+    "a": 2,
     "w": "A saved baseline profile makes repeatable builds faster and helps catch unexpected configuration changes."
   }
 ]},
@@ -537,8 +538,8 @@ var L = [
     "q": "In simple terms, what does RAID do when multiple drives are grouped together in a server?",
     "o": [
       "Combines drives for redundancy and/or performance so a single drive fault doesn't immediately stop everything",
-      "Doubles the monitor size automatically",
       "Turns physical hard drives into wireless antennas",
+      "Doubles the monitor size automatically",
       "Deletes backups every hour"
     ],
     "a": 0,
@@ -547,10 +548,10 @@ var L = [
   {
     "q": "Before handing a server over for production, you run hardware diagnostics and test pulling one power cord (when safe). What are you checking?",
     "o": [
-      "Whether the server can brew coffee",
+      "That all cooling fans stop spinning",
       "That hardware components are healthy and redundancy works as expected",
-      "That the network cable can be thrown away",
-      "That all cooling fans stop spinning"
+      "Whether the server can brew coffee",
+      "That the network cable can be thrown away"
     ],
     "a": 1,
     "w": "Testing hardware health and failover before go-live catches faults early while it is still safe to fix them."
@@ -559,8 +560,8 @@ var L = [
     "q": "When storage from a SAN is presented to a server using two paths, what is the basic goal of multipathing?",
     "o": [
       "Keep the server connected to its storage even if one cable or switch path has a problem",
-      "Store passwords inside the network switch",
       "Disconnect the storage whenever a user logs in",
+      "Store passwords inside the network switch",
       "Make the server use twice as much electricity"
     ],
     "a": 0,
@@ -583,23 +584,23 @@ var L = [
   {
     "q": "You are installing the operating system or hypervisor for a plant application. Which version should you install?",
     "o": [
-      "An unsupported test build that breaks the plant app",
-      "The approved and vendor-certified OS/hypervisor version for that application",
       "Any random version found on a personal USB stick",
-      "No OS at all, leaving the screen blank"
+      "No OS at all, leaving the screen blank",
+      "An unsupported test build that breaks the plant app",
+      "The approved and vendor-certified OS/hypervisor version for that application"
     ],
-    "a": 1,
+    "a": 3,
     "w": "Plant applications often require a specific certified OS or hypervisor version to run reliably and stay supported."
   },
   {
     "q": "After installing the OS, why do you install vendor drivers/tools and check NIC teaming and VLANs?",
     "o": [
       "So the mouse cursor turns into a cartoon character",
-      "To disconnect the server from all networks permanently",
+      "So the OS can talk properly to the server hardware and connect to the right network segments",
       "To skip checking link status",
-      "So the OS can talk properly to the server hardware and connect to the right network segments"
+      "To disconnect the server from all networks permanently"
     ],
-    "a": 3,
+    "a": 1,
     "w": "Proper drivers and matching VLAN/teaming settings ensure hardware features and network traffic work reliably."
   },
   {
@@ -607,10 +608,10 @@ var L = [
     "o": [
       "Everyone logs in as full administrator for every task",
       "Nobody is allowed to log in even during maintenance",
-      "Passwords are never needed by anyone",
-      "People get the access needed for their job without everyone having unrestricted admin rights"
+      "People get the access needed for their job without everyone having unrestricted admin rights",
+      "Passwords are never needed by anyone"
     ],
-    "a": 3,
+    "a": 2,
     "w": "Role-based access limits accidental changes and keeps permissions aligned with each team member's job."
   }
 ]},
@@ -629,34 +630,34 @@ var L = [
   {
     "q": "Monitoring, security, and backup agents are installed on a new server. How do you know alerts actually work?",
     "o": [
+      "Verify the server reports in and run a test alert to confirm notifications/tickets come through",
       "Uninstall the agents right after rebooting",
       "Assume they work without ever checking the console",
-      "Turn off all alerts so nobody gets bothered",
-      "Verify the server reports in and run a test alert to confirm notifications/tickets come through"
+      "Turn off all alerts so nobody gets bothered"
     ],
-    "a": 3,
+    "a": 0,
     "w": "Testing an alert end-to-end confirms monitoring is actually watching the server and notifying the right place."
   },
   {
     "q": "Why should alert thresholds be set thoughtfully for the server's workload instead of leaving noisy defaults?",
     "o": [
       "So the alarm sounds every 10 seconds for no reason",
+      "To avoid constant false alarms that cause engineers to ignore real warnings",
       "Because thresholds cannot be changed",
-      "So critical problems never trigger a warning",
-      "To avoid constant false alarms that cause engineers to ignore real warnings"
+      "So critical problems never trigger a warning"
     ],
-    "a": 3,
+    "a": 1,
     "w": "Good thresholds help teams spot real issues early without getting flooded by false alarms."
   },
   {
     "q": "What is the final step after security checks and firewall rules are set for a newly built server?",
     "o": [
-      "Delete all records of where the server is located",
-      "Leave the inventory blank and keep the setup a secret",
       "Update the asset inventory and security/zone records so documentation matches reality",
-      "Skip documenting allowed network paths"
+      "Leave the inventory blank and keep the setup a secret",
+      "Skip documenting allowed network paths",
+      "Delete all records of where the server is located"
     ],
-    "a": 2,
+    "a": 0,
     "w": "Keeping asset and zone records up to date ensures the team and auditors know what is running and where it sits."
   }
 ]},
@@ -675,34 +676,34 @@ var L = [
   {
     "q": "Why do engineers run resilience tests\u2014like testing a restart, failover, or simulated fault\u2014before go-live?",
     "o": [
-      "To spot weak points safely before live plant operations depend on the system",
       "Just to waste time at the end of a project",
-      "Because testing guarantees hardware will never wear out",
-      "To break the server permanently on purpose"
+      "To break the server permanently on purpose",
+      "To spot weak points safely before live plant operations depend on the system",
+      "Because testing guarantees hardware will never wear out"
     ],
-    "a": 0,
+    "a": 2,
     "w": "Controlled resilience testing uncovers weak spots early so they can be fixed before production starts."
   },
   {
     "q": "During a test, you check whether a backup can be restored and whether workloads fail over cleanly. Why is restoring a backup important?",
     "o": [
-      "Backup files automatically fix broken cables",
       "You only ever need to back up once and never test it",
-      "It proves the backup is actually usable if you ever need to recover data",
-      "Restoring a backup deletes all other servers"
+      "Backup files automatically fix broken cables",
+      "Restoring a backup deletes all other servers",
+      "It proves the backup is actually usable if you ever need to recover data"
     ],
-    "a": 2,
+    "a": 3,
     "w": "A backup is only useful if you know it can be restored cleanly when needed."
   },
   {
     "q": "Why is it important to check that local essentials (like local DNS, time, or local access) work if the wide-area link (WAN) drops?",
     "o": [
-      "To turn off all local clocks",
-      "So the server can connect to the public internet faster",
       "So the site can keep running locally even if the connection to outside sites is down",
-      "Because WAN links never go down anywhere"
+      "Because WAN links never go down anywhere",
+      "So the server can connect to the public internet faster",
+      "To turn off all local clocks"
     ],
-    "a": 2,
+    "a": 0,
     "w": "Checking local resilience helps a plant stay steady even when external/WAN links are interrupted."
   }
 ]},
@@ -720,34 +721,34 @@ var L = [
   {
     "q": "Before a server moves into live production, what must happen during handover?",
     "o": [
+      "Skip checking if anyone is ready to support it",
       "Owning engineers sign off their parts, documentation/records are updated, and a rollback plan is ready",
       "Throw away the rack diagram and port list",
-      "Skip checking if anyone is ready to support it",
       "Rush it live without telling anyone or finishing records"
     ],
-    "a": 0,
+    "a": 1,
     "w": "Proper sign-off, complete documentation, and a rollback plan keep go-live organized and safe."
   },
   {
     "q": "Why do teams take a clean post-build backup or image once setup and sign-off are finished?",
     "o": [
+      "To replace everyday operational checks",
       "So you never have to monitor the server again",
-      "To have a known-good starting point to recover faster if something major goes wrong later",
       "To fill up all remaining disk space immediately",
-      "To replace everyday operational checks"
+      "To have a known-good starting point to recover faster if something major goes wrong later"
     ],
-    "a": 1,
+    "a": 3,
     "w": "A known-good post-build backup gives a clean recovery baseline if a major issue occurs later."
   },
   {
     "q": "If an unexpected problem happens during a go-live change window and cannot be safely fixed in time, what is good practice?",
     "o": [
-      "Blame the weather and walk away",
-      "Follow the planned rollback steps cleanly within the change window instead of panicking or overrunning blindly",
+      "Pull every cable out of the rack",
       "Keep clicking random settings past the change window with no plan",
-      "Pull every cable out of the rack"
+      "Follow the planned rollback steps cleanly within the change window instead of panicking or overrunning blindly",
+      "Blame the weather and walk away"
     ],
-    "a": 1,
+    "a": 2,
     "w": "Having and using a clear rollback plan protects live operations when a change doesn't go as planned."
   }
 ]}
@@ -1958,7 +1959,16 @@ function answer(i,j,k){
   render();
 }
 
-/* start */
+/* start: honour #role=SITE|CMP|NET|STO coming from the Basics pages */
+function roleFromHash(){
+  var m = /(?:^#|[#&])role=(SITE|CMP|NET|STO)\b/.exec(location.hash || "");
+  if(!m) return false;
+  S.role = m[1]; save();
+  try { history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
+  return true;
+}
+roleFromHash();
+window.addEventListener("hashchange", function(){ if(roleFromHash()) home(); });
 home();
 </script>
 
