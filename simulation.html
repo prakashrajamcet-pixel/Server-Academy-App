@@ -39,7 +39,7 @@ pre{background:#0f172a;color:#86efac;border-radius:10px;padding:10px;font:12px/1
 <body>
 <main>
 <h1>🖥️ Rack and Stack Simulator: install the Dell PowerEdge R760</h1>
-<p class="mu"><a href="./Training.html">← Back to Server Onboarding Training</a> &nbsp;|&nbsp; <a href="./basics.html">Basics Academy</a></p>
+<p class="mu"><a href="./Training.html">← Back to Server Onboarding Training</a> &nbsp;|&nbsp; <a href="./basics.html">Basics Academy</a> &nbsp;|&nbsp; <a href="#" onclick="return restartSim()">🔄 Restart simulator</a></p>
 <div class="wrap"><div><svg id="sv" viewBox="0 0 800 700"></svg><p class="mu">Click to act. Orange ring = selected port. Rear drawing is a simplified R760 layout: always confirm against the actual chassis.</p></div><div class="card" id="ui"></div></div>
 </main>
 <div id="toast"></div>
@@ -280,6 +280,8 @@ function prev(){if(st.s<1)return;st.sel=null;st.s--;if(st.s<5)st.pan=[];if(st.s<
 ['next','prev','autolab','pwr','failf','restore','sanLogin','zone','mkLun','rescan','failFab','restoreFab','saveLab','finish'].forEach(function(n){var f=globalThis[n];globalThis[n]=function(){var b=JSON.stringify(st),k=key();f.apply(null,arguments);if(key()!=k)hist.push(b)}});
 (function(){var s=document.getElementById("sv"),h0=s.onclick;s.onclick=function(e){var b=JSON.stringify(st),k=key();h0(e);if(key()!=k)hist.push(b)}})();
 document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key=="z"){e.preventDefault();undo()}});
+function restartSim(){if(!st.s&&!st.cab.length&&!st.slot||confirm("Restart the simulator from the beginning? Your current rack and score will be cleared.")){init()}return false}
+window.addEventListener("pageshow",function(e){if(e.persisted)init()});
 init();
 </script>
 </body>

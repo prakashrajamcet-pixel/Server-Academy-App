@@ -26,6 +26,7 @@ KEEP ALL 9 FILES IN THE SAME FOLDER WITH THESE EXACT FILENAMES:
    Step 2 of 2 (Server Onboarding Training — 9 Levels):
    - Starts with your role already selected when opened from a Basics page (reads #role= from the address).
    - Links to basics.html and simulation.html; the simulator links back to Training.html and basics.html.
+   - Levels with no steps owned by your role are marked Optional (good to know): they never lock the next level, their quiz is practice only and is not counted in XP, levels completed or the scoring summary.
    - Role-based sign-off: Only tasks owned by your selected role can be signed off; other roles' tasks remain visible as "Good to know".
    - Interactive technical glossary: Click any underlined technical term for a plain-language and technical popup definition.
    - Mastery quizzes & Scoring Summary: Tracks XP, first-try passes, wrong attempts, and simulator results, with Print / Save PDF support.
@@ -39,5 +40,6 @@ KEEP ALL 9 FILES IN THE SAME FOLDER WITH THESE EXACT FILENAMES:
    This guide.
 
 IMPORTANT NOTES
+- Start fresh: every Basics page and Training.html has a "Start fresh" link that clears ALL saved progress and scores in this browser and returns to basics.html. Training keeps progress separately for each role. The simulator has a "Restart simulator" link.
 - Offline Storage: All course progress, quiz logs, and simulator scores are saved locally in your browser's storage (localStorage). Use the same browser on the same computer to keep your progress, and do not rename or move individual HTML files out of this folder.
 - Review Notice: The training modules reflect general enterprise and plant good practice. Have a Dell/HPE engineer and your local site standards/OT security owner review the material before using it for live-site sign-off.
