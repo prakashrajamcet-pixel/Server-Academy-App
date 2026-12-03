@@ -236,7 +236,7 @@ p { margin: 6px 0 12px; }
 <header>
   <div class="row">
     <h1>🖥️ Server Onboarding Academy</h1>
-    <span style="color:var(--mu);font-size:13px"><a href="./simulation.html" style="color:var(--ac)">Rack Simulator</a> &nbsp;|&nbsp; <a href="#" onclick="return startFresh()" style="color:var(--ac)">🔄 Start fresh</a></span>
+    <span style="color:var(--mu);font-size:13px"><a href="./simulation.html" style="color:var(--ac)">Rack Simulator</a> &nbsp;|&nbsp; <a href="#" role="button" onclick="event.preventDefault();try{startFresh()}catch(e){console.error(e)}return false" style="color:var(--ac)">🔄 Start fresh</a></span>
     <span id="rank" class="tag ALL">Rookie</span>
   </div>
   <div class="bar"><i id="fill" style="width:0%"></i></div>
@@ -755,7 +755,7 @@ var L = [
 ];
 
 /* ========== STATE ========== */
-var S = JSON.parse(localStorage.getItem("soa") || '{"read":{},"q":{},"wrong":{},"role":null}');
+var S; try{ S = JSON.parse(localStorage.getItem("soa") || '{"read":{},"q":{},"wrong":{},"role":null}'); }catch(e){ S = {"read":{},"q":{},"wrong":{},"role":null}; }
 if(!S.wrong) S.wrong = {};
 if(!S.read) S.read = {};
 if(!S.q) S.q = {};
@@ -770,7 +770,7 @@ function switchRole(r){
 function startFresh(){if(!confirm("Start fresh? This clears ALL Academy progress and scores saved in this browser (Training and the scoring summary).")){return false}try{Object.keys(localStorage).forEach(function(k){if(k==="soa"||k.indexOf("soa_")===0)localStorage.removeItem(k)})}catch(e){}S={read:{},q:{},wrong:{},byRole:{},role:S.role};lastWrong={};save();home();toast("All Academy progress cleared");return false}
 var lastWrong = {};
 var cur = -1, step = 0, phase = "home";
-function save(){ localStorage.setItem("soa", JSON.stringify(S)); }
+function save(){ try{ localStorage.setItem("soa", JSON.stringify(S)); }catch(e){} }
 function toast(m){ var t=document.getElementById("toast"); t.textContent=m; t.className="show"; setTimeout(function(){t.className=""},1800); }
 function isRequired(levelIdx, taskIdx){
   if(!S.role) return true;
