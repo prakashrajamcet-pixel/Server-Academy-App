@@ -1,9 +1,9 @@
 @echo off
 rem Opens the Basics Academy (which leads on to the Server Onboarding Training) offline
 rem in an app-style window sized for a 14-inch monitor. Keep all files in this folder.
-set "F=%~dp0basics.html"
+set "F=%~dp0index.html"
 if not exist "%F%" (
-  echo basics.html not found next to Start-Academy.bat. Keep all Academy files in the same folder.
+  echo index.html not found next to Start-Academy.bat. Keep all Academy files in the same folder.
   pause
   exit /b 1
 )
